@@ -457,6 +457,14 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
 .reveal { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 
 /* ---------- about page: experience tiles, trip log, soccer ---------- */
+/* section dividers */
+.kick { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font: 600 15px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.kick span { font: 500 12px/1 var(--font-mono); letter-spacing: .02em; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.kick::after { content: ""; flex: 1; max-width: 220px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent), transparent); }
+.sec-head p.kick { color: var(--accent); margin: 0 0 16px; max-width: none; }
+.trip .kick, .trip-split p.kick { color: #9BE3C1; font: 600 15px/1 var(--font-display); margin: 0 0 16px; }
+.trip .kick span { background: #9BE3C1; color: #0f1a14; }
+.trip .kick::after { background: linear-gradient(90deg, rgba(155,227,193,.55), transparent); }
 .ab { --forest: #1F5D46; }
 /* ---------- chapter tiles ---------- */
 .chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(210px, auto); gap: 14px; }
@@ -565,7 +573,7 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
 .trip-split > *:not(.bgimg) { position: relative; z-index: 1; }
 .trip-split h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1; color: #fff; }
 .trip-split p.mono { font-family: var(--font-mono); font-size: 12px; margin: 0 0 10px; color: rgba(238,243,239,.6); }
-.trip-split p:not(.mono) { font-family: var(--font-body); font-size: 20px; line-height: 1.55; color: rgba(255,255,255,.88); margin: 16px 0 0; }
+.trip-split p:not(.mono):not(.kick) { font-family: var(--font-body); font-size: 20px; line-height: 1.55; color: rgba(255,255,255,.88); margin: 16px 0 0; }
 .clip { position: relative; justify-self: center; width: min(100%, 340px); }
 .clip video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 22px; border: 1px solid rgba(255,255,255,.2); box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); background: #0f1a14; }
 .clip .cap { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); color: #fff; font-size: 13.5px; line-height: 1.35; }
@@ -881,7 +889,7 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
     return `
     <section class="wrap about-hero">
       <div class="reveal">
-        <p class="mono">About</p>
+        <p class="kick"><span>01</span>About</p>
         <h1>Hi, I'm Nahom.</h1>
         <div class="prose" style="margin-top:28px">${A.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>
         <div class="cta" style="margin-top:28px">
@@ -893,7 +901,7 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
       <div class="reveal" style="--i:2"><img src="assets/img/me.webp" alt="Portrait of Nahom Azmach"></div>
     </section>
     <section class="block wrap ab">
-      <div class="sec-head"><div><p class="mono">Experience</p><h2>Where I've been putting in the reps</h2><p>Every role taught me something I still use. Tap a chapter to open it.</p></div></div>
+      <div class="sec-head"><div><p class="kick"><span>02</span>Experience</p><h2>Where I've been putting in the reps</h2><p>Every role taught me something I still use. Tap a chapter to open it.</p></div></div>
     <div class="chapters">
       <button class="tile t-oc" type="button" data-open="oc">
         <div class="ph" aria-hidden="true">
@@ -956,7 +964,7 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
       <div class="trip-split">
         <img class="bgimg" src="assets/img/oc-coast.webp" alt="">
         <div>
-          <p class="mono">Trip log · WWU Outdoor Center</p>
+          <p class="kick"><span>03</span>Trip log · WWU Outdoor Center</p>
           <h2>I led from the back of the line.</h2>
           <p>My job was never to be out front. It was to make sure everyone made it, felt capable, and wanted to come back.</p>
           <p>That video is my actual view: everyone ahead of me, still going.</p>
@@ -999,7 +1007,7 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
   <section class="block wrap ab ball">
     <div class="ball-head">
       <div>
-        <p class="mono">Outside of code</p>
+        <p class="kick"><span>04</span>Outside of code</p>
         <h2>Soccer, for as long as I can remember.</h2>
       </div>
       <p class="ball-story">It started in Ethiopia, where I grew up until I was 8. I kept playing competitively through middle and high school, then intramurals at WWU, where we won the Viking Cup. Now I play for fun.</p>
