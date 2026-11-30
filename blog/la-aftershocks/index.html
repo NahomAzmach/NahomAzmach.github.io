@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA Aftershocks and Washington · Nahom Azmach</title>
+<meta name="description" content="Every aftershock from the Nov 28, 2026 M5.0 off Manhattan Beach, from USGS data, and what it means for Washington.">
+<script>
+/* Embed mode: ?embed=timeline|spread|pnw shows one section only (used inside the blog post).
+   ?theme=dark|light matches the portfolio's theme toggle. */
+(() => {
+  const q = new URLSearchParams(location.search);
+  const t = q.get('theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  if (q.get('embed')) { document.documentElement.classList.add('embed'); document.documentElement.dataset.embed = q.get('embed'); }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* A seismograph printout: white paper, black ink, one red trace for the main quake, blue for aftershocks.
+   Timeline full width, map beside the prediction curve, then a deep-sea band for Washington. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1519);--ink:light-dark(#111416,#e9eef1);--mute:light-dark(#5b6369,#9aa6ad);--rule:light-dark(#dde2e5,#26323a);--grid:light-dark(#eef1f3,#1a252c);--red:light-dark(#d7261e,#ff5a4a);--blue:light-dark(#1667b5,#4fa3ec);--gray:light-dark(#8a8f94,#7c878e);--land:light-dark(#f1efe9,#1b2328);--sea:light-dark(#f4f8fc,#0f1b23);--panel:light-dark(#f6f8f9,#131d23);--deep:light-dark(#0c3a5b,#08263b);
+  --font-ui:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--font-body:Newsreader,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root.embed{--bg:light-dark(#F2F3F0,#0C0F13)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--font-body);overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-ui);font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+h3{font-size:20px;line-height:1.2;margin:6px 0 10px}
+.home{display:inline-block;font:500 15px var(--font-ui);color:var(--mute);text-decoration:none;margin-bottom:22px}
+.home:hover{color:var(--ink)}
+.dek{max-width:66ch;margin:14px 0 0;color:var(--mute);font:19px/1.5 var(--font-ui)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.figs div{padding:12px 16px 4px 0;border-right:1px solid var(--rule);margin-right:16px}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:700 clamp(26px,3vw,34px)/1.1 var(--font-ui);letter-spacing:-.025em;white-space:nowrap}
+.figs span{font:14px/1.35 var(--font-ui);color:var(--mute);display:block}
+.story{max-width:68ch}
+.story p{margin:0 0 1em}
+.story b{font-family:var(--font-ui)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:8px;font-family:var(--font-ui)}
+.ctrl label{font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;min-width:3.2em;white-space:nowrap}
+input[type=range]{width:min(220px,48vw);height:44px;accent-color:var(--red);background:transparent}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+button{font:500 15px var(--font-ui);color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:999px 0 0 999px}.seg button:last-child{border-radius:0 999px 999px 0;border-left:0}
+.status{font:15px var(--font-ui);color:var(--mute);margin:10px 0 0;min-height:1.5em}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#tlbox{min-height:clamp(320px,42vw,440px)}
+svg text{font:13px var(--font-ui);fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:700}
+.gl{stroke:var(--grid)}.ax{stroke:var(--rule)}
+.dot{fill:var(--blue);fill-opacity:.55;stroke:var(--bg);stroke-width:1}
+.fore{fill:var(--gray);fill-opacity:.7;stroke:var(--bg);stroke-width:1}
+.main{fill:var(--red);stroke:var(--bg);stroke-width:2}
+.hi{fill:none;stroke:var(--ink);stroke-width:2}
+.obs{fill:none;stroke:var(--blue);stroke-width:2.5}
+.mod{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 4}
+.land{fill:var(--land);stroke:var(--mute);stroke-width:1}
+.seafill{fill:var(--sea)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);border-radius:8px;padding:8px 10px;font:14px/1.35 var(--font-ui);box-shadow:0 2px 8px rgb(0 0 0/.12);display:none;z-index:2;max-width:240px}
+.tip .t1{font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two .fig{min-height:340px;margin-top:8px}
+.cap{font:15px/1.5 var(--font-ui);color:var(--mute);margin:8px 0 0;max-width:62ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font:14px var(--font-ui);color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.fcrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-family:var(--font-ui)}
+.fcrow .bar{height:18px;background:var(--grid);border-radius:0 4px 4px 0}
+.fcrow .bar i{display:block;height:100%;background:var(--red);border-radius:0 4px 4px 0;transition:width .4s}
+.fcrow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pnw{background:var(--deep);color:#eef4f8}
+.pnw h2,.pnw h3{color:#fff}
+.pnw p{max-width:64ch}
+.pnw .cap{color:#b9cddb}
+.band a{color:var(--blue);text-underline-offset:3px}
+.pnw a{color:#fff}
+.prob .fcrow{border-color:rgb(255 255 255/.18);grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.8em}
+.prob .bar{background:rgb(255 255 255/.12)}.prob .bar i{background:#ff6b5c}
+.prob b{color:#fff}
+.src{font:15px/1.5 var(--font-ui);color:var(--mute)}
+.src li{margin-bottom:8px}
+.src a{overflow-wrap:anywhere}
+/* embed mode: one section, no page chrome */
+.embed [data-section]{display:none}
+.embed[data-embed=timeline] [data-section=timeline],
+.embed[data-embed=spread] [data-section=spread],
+.embed[data-embed=pnw] [data-section=pnw]{display:block}
+.embed .band{padding:4px 0 8px}
+.embed .pnw{padding:24px;border-radius:16px}
+.embed h2{font-size:22px}
+.embed #tlcap{display:none}
+.embed [data-section=pnw] .two{grid-template-columns:minmax(0,1fr)}
+.embed [data-section=pnw] .two>div:first-child{display:none}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs div{border-right:0;border-bottom:1px solid var(--rule);margin-right:0}.fcrow{grid-template-columns:6.5em minmax(0,1fr) 3.8em}.prob .fcrow{grid-template-columns:minmax(0,1fr) 4.2em}.prob .fcrow .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.fcrow .bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" data-section="intro"><div class="wrap">
+<a class="home" href="../../#note-la-aftershocks">← Back to the write-up on Nahom's site</a>
+<h1>LA shook on Saturday and it did not stop. What does this mean for Washington?</h1>
+<p class="dek">At 9:30 a.m. Saturday, a magnitude 5.0 earthquake hit under Santa Monica Bay, about 5 km off Manhattan Beach. Nobody was seriously hurt, but more than 100 smaller quakes followed. I wanted to see what that actually looks like, so I pulled every one of them from USGS's public data and put them on a timeline.</p>
+<div class="figs">
+<div><b>M5.0</b><span>the main quake, 12.8 km underground</span></div>
+<div><b>136</b><span>aftershocks in the next 35 hours</span></div>
+<div><b>M4.5</b><span>the biggest one, about 2 hours later</span></div>
+<div><b>28,924</b><span>people told USGS they felt it</span></div>
+<div><b>4.7 s</b><span>until phones got a warning</span></div>
+</div>
+</div></header>
+
+<section class="band" style="padding-top:0" data-section="basics"><div class="wrap story">
+<h2 id="basics">First, a quick crash course</h2>
+<p><b>What's an aftershock?</b> When a fault slips, the rock around it doesn't settle all at once. It keeps readjusting, and every readjustment is a smaller quake. They come fast at first, then slow down.</p>
+<p><b>What does magnitude mean?</b> Each step up on the scale is about 32 times more energy. So an M4.5 is small next to an M5.0, and an M2 is barely a bump.</p>
+<p>Hold on to those two ideas. Everything below is just them, playing out in real data.</p>
+</div></section>
+
+<section class="band" style="padding-top:0" data-section="timeline"><div class="wrap">
+<h2 id="timeline">Most of the shaking came in the first six hours</h2>
+<p class="cap">Each dot is one quake. Bigger dot, bigger quake. Hit <b>Replay</b> to watch Saturday happen in nine seconds, or drag the sliders to filter.</p>
+<div class="ctrl" role="group" aria-label="Chart controls">
+<label for="minm">Smallest quake <input id="minm" type="range" min="1" max="4.5" step="0.1" value="1"><output id="minmo">M1.0+</output></label>
+<label for="upto">Up to <input id="upto" type="range" min="0" step="0.05" value="0"><output id="uptoo"></output></label>
+<button id="play" type="button">Replay</button>
+<span class="seg" role="group" aria-label="Time scale"><button id="lin" type="button" aria-pressed="true">Normal clock</button><button id="log" type="button" aria-pressed="false">Log clock</button></span>
+<label for="pre"><input id="pre" type="checkbox"> Show the week before</label>
+</div>
+<p class="status" id="status" aria-live="polite"></p>
+<div class="fig" id="tlbox"><svg id="tl" role="img" aria-label="Aftershock magnitudes over time"></svg><div class="tip"></div></div>
+<div class="key"><span><i style="background:var(--red)"></i>Main quake</span><span><i style="background:var(--blue)"></i>Aftershock</span><span><i style="background:var(--gray)"></i>Earlier quake nearby</span></div>
+<p class="cap" id="tlcap">Now try <b>Log clock</b>. It stretches out the first few minutes and squeezes the later hours. If aftershocks are fading the way scientists expect, the dots spread out evenly. They do. Then tick <b>Show the week before</b>. Five and a half days earlier, an M3.2 and five smaller quakes hit within 2 km of the same spot. Looking back, that feels like a warm-up. But foreshocks only look obvious after the fact.</p>
+</div></section>
+
+<section class="band" style="padding-top:0" data-section="spread"><div class="wrap two">
+<div>
+<h2 id="map">They all stayed in one spot</h2>
+<p class="cap">A magnitude 5 only breaks a patch of fault a few kilometers wide, so the aftershocks pile up right around it. None of them wandered up the coast.</p>
+<div class="fig" id="mapbox"><svg id="mapsvg" role="img" aria-label="Map of epicenters off Manhattan Beach"></svg><div class="tip"></div></div>
+<p class="cap">Coastline is approximate. The map follows the sliders on the timeline.</p>
+</div>
+<div>
+<h2 id="model">The math saw it coming</h2>
+<p class="cap">USGS has a formula (the Reasenberg and Jones model) that predicts how many aftershocks to expect over time. The <b style="color:var(--blue)">blue line</b> is what actually happened, counting <span id="m2">M2.0</span> and up. The <b style="color:var(--red)">red dashes</b> are the USGS prediction from Sunday morning. They track each other closely. Tiny quakes get missed in the chaos of the first hours, so this chart skips anything below M2.</p>
+<div class="fig" id="cumbox"><svg id="cum" role="img" aria-label="Cumulative aftershock count versus model"></svg><div class="tip"></div></div>
+</div>
+</div></section>
+
+<section class="band pnw" data-section="pnw"><div class="wrap two">
+<div>
+<h2 id="pnw">What this means for us up in Washington</h2>
+<p>I live up here, so my first question was whether this matters for Cascadia, the big fault off our coast. Short answer: no. This quake was about 1,500 km from Seattle, and aftershocks stay close to the fault that slipped. Nothing in Oregon or Washington got loaded up.</p>
+<p>Cascadia is a different beast. It last ruptured end to end in January 1700, at roughly magnitude 9. Remember the 32x rule? An M9 is around a million times the energy of Saturday's quake, and its aftershocks would go on for years.</p>
+<p>What does carry over is the warning system. <a href="https://www.shakealert.org/">ShakeAlert</a> sent phones an alert 4.7 seconds after this quake started, and it covers Washington and Oregon too. Downtown LA got about 4 seconds of heads up. Manhattan Beach, sitting right on top of it, got none. Distance buys you time, and a Cascadia quake would start offshore, farther from Seattle.</p>
+</div>
+<div>
+<h3>The Northwest's odds, next 50 years</h3>
+<div class="prob" id="prob"></div>
+<p class="cap">From the <a href="https://pubs.usgs.gov/publication/fs20253050">2025 USGS fact sheet</a>. Deep quakes like the 2001 Nisqually M6.8 are the most likely. A full Cascadia rupture is the least likely, but by far the worst.</p>
+<h3 style="margin-top:22px">Saturday's ShakeAlert warning times</h3>
+<div class="prob" id="warn"></div>
+<p class="cap">Seconds of warning before strong shaking, by distance from the quake.</p>
+</div>
+</div></section>
+
+<footer class="band" data-section="sources"><div class="wrap">
+<h2 style="font-size:24px">Where the data came from</h2>
+<p class="src">Everything on this page is free and public. If you want to try this yourself, here's where to look:</p>
+<ul class="src">
+<li><a href="https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136">USGS event page</a>: everything USGS knows about the main quake, with maps.</li>
+<li><a href="https://earthquake.usgs.gov/earthquakes/search/">USGS earthquake catalog search</a>: where I downloaded every quake within 30 km since Nov 21. My snapshot is from Sun Nov 29 at 9:35 p.m. PST, and magnitudes can still get revised.</li>
+<li><a href="https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136/oaf/forecast">USGS aftershock forecast</a>: the model numbers behind the prediction line (a = −1.86, b = 1.0, p = 0.83, c = 0.0033 days).</li>
+<li><a href="https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136/dyfi/intensity">Did You Feel It?</a>: where the 28,924 felt reports came from. Anyone can add a report after a quake.</li>
+<li><a href="https://www.shakealert.org/">ShakeAlert</a>: the early warning system and its warning times.</li>
+<li><a href="https://pubs.usgs.gov/publication/fs20253050">USGS Pacific Northwest fact sheet (2025)</a>: the Northwest odds.</li>
+<li><a href="https://www.cnn.com/2026/11/28/us/earthquake-california">CNN, Nov 28</a>: the news coverage.</li>
+</ul>
+<p class="src">More of my projects are on <a href="../../">my portfolio</a>.</p>
+</div></footer>
+
+<script>
+{
+const RAW = [[1795270172520,3.31,33.6753,-118.2355,11.6,"9 km SE of San Pedro, CA","ci41364471","ml"],[1795270979260,1.5,33.6745,-118.2242,1.6,"9 km SE of San Pedro, CA","ci41364495","ml"],[1795282689310,2.34,33.9053,-118.707,12.8,"14 km S of Malibu Beach, CA","ci41364591","ml"],[1795302415710,2.08,33.6815,-118.2277,6.7,"8 km SE of San Pedro, CA","ci41364719","ml"],[1795408180740,1.58,33.9935,-118.1817,13.8,"1 km NNE of Maywood, CA","ci41365199","ml"],[1795411061120,3.2,33.8528,-118.4602,13.1,"6 km W of Hermosa Beach, CA","ci41365223","ml"],[1795411298960,1.97,33.8487,-118.4715,13.2,"7 km WSW of Hermosa Beach, CA","ci41365231","ml"],[1795411613170,1.83,33.8453,-118.4717,13.5,"7 km WSW of Hermosa Beach, CA","ci41365239","ml"],[1795413571510,1.61,33.8453,-118.4697,13.1,"7 km WSW of Hermosa Beach, CA","ci41365255","ml"],[1795416422580,1.69,33.8552,-118.4607,10.9,"6 km SW of Manhattan Beach, CA","ci41365263","ml"],[1795416426080,2.14,33.8682,-118.4762,13.2,"6 km WSW of Manhattan Beach, CA","ci41365271","ml"],[1795484275600,1.88,33.8442,-118.4795,14.3,"8 km WSW of Hermosa Beach, CA","ci41579696","ml"],[1795493576620,1.55,33.96,-118.4313,15.2,"3 km SE of Marina del Rey, CA","ci41579768","ml"],[1795876616410,1.59,33.8548,-118.4838,6.5,"8 km WSW of Manhattan Beach, CA","ci41581064","ml"],[1795887029730,5.01,33.8572,-118.4598,12.8,"5 km SW of Manhattan Beach, CA","ci41581136","mw"],[1795887200960,2.63,33.8398,-118.4758,14.4,"7 km WSW of Hermosa Beach, CA","ci41581144","ml"],[1795887225670,2.22,33.8383,-118.4972,14.6,"9 km WSW of Hermosa Beach, CA","ci41581152","ml"],[1795887250360,2.36,33.8425,-118.4708,17.8,"7 km WSW of Hermosa Beach, CA","ci10262030","ml"],[1795887264650,2.3,33.836,-118.466,18.8,"7 km WSW of Hermosa Beach, CA","ci41581160","ml"],[1795887287700,2.09,33.843,-118.5013,13.7,"10 km WSW of Manhattan Beach, CA","ci41581168","ml"],[1795887312230,2.42,33.846,-118.4953,12.9,"9 km WSW of Manhattan Beach, CA","ci41581176","ml"],[1795887325350,2.29,33.861,-118.4757,14.2,"7 km WSW of Manhattan Beach, CA","ci41581184","ml"],[1795887609520,2.16,33.8528,-118.48,11.6,"7 km WSW of Manhattan Beach, CA","ci41581192","ml"],[1795887654850,1.79,33.8355,-118.4618,15.3,"6 km WSW of Hermosa Beach, CA","ci41581200","ml"],[1795887982790,1.92,33.8502,-118.4927,12.4,"8 km WSW of Manhattan Beach, CA","ci41581208","ml"],[1795888359040,2.42,33.8457,-118.4643,12.2,"6 km WSW of Hermosa Beach, CA","ci41581216","ml"],[1795888415670,1.7,33.8748,-118.4698,10.8,"6 km WSW of Manhattan Beach, CA","ci41581224","ml"],[1795888543860,1.98,33.8577,-118.4842,10.4,"7 km WSW of Manhattan Beach, CA","ci41581232","ml"],[1795888691160,1.79,33.8517,-118.4962,10.4,"9 km WSW of Manhattan Beach, CA","ci41581240","ml"],[1795888770500,1.58,33.8677,-118.4815,8.2,"7 km WSW of Manhattan Beach, CA","ci41581248","ml"],[1795888819870,2.16,33.8628,-118.4752,11.8,"6 km WSW of Manhattan Beach, CA","ci41581256","ml"],[1795888880860,1.77,33.8757,-118.4613,0.0,"5 km WSW of Manhattan Beach, CA","ci41581264","ml"],[1795888896370,3.68,33.8568,-118.4595,10.1,"5 km SW of Manhattan Beach, CA","ci41581272","mw"],[1795889010080,2.14,33.844,-118.4687,11.6,"7 km WSW of Hermosa Beach, CA","ci41581280","ml"],[1795889060840,2.02,33.86,-118.473,11.2,"6 km WSW of Manhattan Beach, CA","ci41581296","ml"],[1795889118110,2.17,33.8558,-118.4793,11.2,"7 km WSW of Manhattan Beach, CA","ci41581304","ml"],[1795889196640,1.75,33.8673,-118.4592,10.7,"5 km WSW of Manhattan Beach, CA","ci41581312","ml"],[1795889552740,1.89,33.853,-118.4688,13.1,"6 km WSW of Manhattan Beach, CA","ci41581320","ml"],[1795889967640,1.69,33.8485,-118.4882,13.3,"8 km WSW of Manhattan Beach, CA","ci41581328","ml"],[1795890193880,1.54,33.8523,-118.4652,9.8,"6 km W of Hermosa Beach, CA","ci41581336","ml"],[1795890226750,1.46,33.8435,-118.4533,15.9,"5 km WSW of Hermosa Beach, CA","ci41581344","ml"],[1795890532560,1.99,33.8528,-118.5,12.4,"9 km WSW of Manhattan Beach, CA","ci41581360","ml"],[1795890570290,2.72,33.8577,-118.4905,10.6,"8 km WSW of Manhattan Beach, CA","ci41581368","ml"],[1795890645560,3.7,33.8487,-118.4612,13.3,"6 km WSW of Hermosa Beach, CA","ci41581376","mw"],[1795890693510,2.69,33.8367,-118.486,16.0,"8 km WSW of Hermosa Beach, CA","ci41581384","ml"],[1795890749920,2.97,33.8462,-118.4812,13.0,"8 km WSW of Hermosa Beach, CA","ci41581392","ml"],[1795890786640,2.36,33.8478,-118.4805,12.2,"8 km WSW of Manhattan Beach, CA","ci41581400","ml"],[1795890936720,2.18,33.8573,-118.4887,10.8,"8 km WSW of Manhattan Beach, CA","ci41581408","ml"],[1795891105560,2.13,33.8508,-118.4758,12.5,"7 km WSW of Manhattan Beach, CA","ci41581416","ml"],[1795892229420,1.92,33.8508,-118.4687,13.8,"7 km W of Hermosa Beach, CA","ci41581432","ml"],[1795892437510,1.64,33.8512,-118.4675,11.5,"6 km W of Hermosa Beach, CA","ci41581440","ml"],[1795892609820,3.77,33.8537,-118.4655,13.7,"6 km SW of Manhattan Beach, CA","ci41581448","mw"],[1795893343350,1.83,33.8473,-118.47,11.6,"7 km WSW of Hermosa Beach, CA","ci41581472","ml"],[1795893783160,1.76,33.8423,-118.4752,12.3,"7 km WSW of Hermosa Beach, CA","ci41581480","ml"],[1795894046550,2.54,33.847,-118.478,12.4,"7 km WSW of Hermosa Beach, CA","ci41581488","ml"],[1795894881010,4.5,33.852,-118.4703,12.8,"7 km WSW of Manhattan Beach, CA","ci41581512","mw"],[1795894984750,3.42,33.8468,-118.4895,11.7,"8 km WSW of Manhattan Beach, CA","ci41581520","ml"],[1795895197800,1.76,33.8433,-118.4762,11.7,"7 km WSW of Hermosa Beach, CA","ci41581528","ml"],[1795895279740,1.66,33.8443,-118.4683,11.9,"7 km WSW of Hermosa Beach, CA","ci41581536","ml"],[1795895494540,1.68,33.852,-118.4597,14.3,"6 km WSW of Hermosa Beach, CA","ci41581544","ml"],[1795895515120,1.77,33.8483,-118.4665,12.3,"6 km WSW of Hermosa Beach, CA","ci41581552","ml"],[1795895531410,1.76,33.8545,-118.4675,11.2,"6 km WSW of Manhattan Beach, CA","ci41581560","ml"],[1795895559440,1.91,33.8758,-118.491,11.4,"7 km W of Manhattan Beach, CA","ci41581568","ml"],[1795895642750,1.84,33.8453,-118.48,12.2,"8 km WSW of Hermosa Beach, CA","ci41581576","ml"],[1795895770260,2.42,33.8592,-118.4818,10.9,"7 km WSW of Manhattan Beach, CA","ci41581592","ml"],[1795896401010,2.53,33.8497,-118.4825,11.3,"8 km WSW of Manhattan Beach, CA","ci41581616","ml"],[1795896748880,1.64,33.8525,-118.4807,11.8,"7 km WSW of Manhattan Beach, CA","ci41581624","ml"],[1795896792310,1.99,33.8518,-118.4677,11.6,"6 km SW of Manhattan Beach, CA","ci41581632","ml"],[1795896919060,1.59,33.8423,-118.4745,13,"7 km WSW of Hermosa Beach, CA","ci41581640","ml"],[1795896939690,2,33.8447,-118.4748,12.1,"7 km WSW of Hermosa Beach, CA","ci41581648","ml"],[1795897099650,1.94,33.8503,-118.495,12.5,"9 km WSW of Manhattan Beach, CA","ci41581656","ml"],[1795897205990,1.95,33.8543,-118.4672,10.8,"6 km WSW of Manhattan Beach, CA","ci41581664","ml"],[1795897476930,1.76,33.85,-118.4713,11.9,"7 km WSW of Hermosa Beach, CA","ci41581680","ml"],[1795897806500,2.41,33.8512,-118.4803,10.7,"7 km WSW of Manhattan Beach, CA","ci41581688","ml"],[1795899406150,1.61,33.8605,-118.4715,11.0,"6 km WSW of Manhattan Beach, CA","ci41581704","ml"],[1795899816410,2.04,33.8465,-118.4757,11.2,"7 km WSW of Hermosa Beach, CA","ci41581712","ml"],[1795900323310,2.02,33.8527,-118.4917,11.9,"8 km WSW of Manhattan Beach, CA","ci41581720","ml"],[1795900589590,2.78,33.8467,-118.4587,11.8,"6 km WSW of Hermosa Beach, CA","ci41581736","ml"],[1795900763200,1.7,33.8408,-118.4872,13.5,"8 km WSW of Hermosa Beach, CA","ci41581744","ml"],[1795901064840,1.59,33.8712,-118.492,10.8,"8 km WSW of Manhattan Beach, CA","ci41581752","ml"],[1795902382950,2.1,33.8462,-118.4693,12.0,"7 km WSW of Hermosa Beach, CA","ci41581768","ml"],[1795902674850,1.79,33.8635,-118.4608,11.6,"5 km WSW of Manhattan Beach, CA","ci41581784","ml"],[1795902730570,1.8,33.8578,-118.4998,10.9,"9 km WSW of Manhattan Beach, CA","ci41581792","ml"],[1795902886600,1.74,33.8415,-118.471,11.6,"7 km WSW of Hermosa Beach, CA","ci41581800","ml"],[1795903616880,1.77,33.8553,-118.4738,11.3,"7 km WSW of Manhattan Beach, CA","ci41581816","ml"],[1795903691540,3.97,33.8587,-118.4747,12.6,"7 km WSW of Manhattan Beach, CA","ci41581824","mw"],[1795904876350,3.93,33.865,-118.4935,11.4,"8 km WSW of Manhattan Beach, CA","ci41581864","mw"],[1795905108050,1.67,33.8513,-118.468,11.5,"6 km W of Hermosa Beach, CA","ci41581872","ml"],[1795905378790,1.81,33.8555,-118.4963,11.5,"9 km WSW of Manhattan Beach, CA","ci41581880","ml"],[1795905650710,1.8,33.855,-118.4767,14.4,"7 km WSW of Manhattan Beach, CA","ci41581888","ml"],[1795906245010,1.62,33.8427,-118.4785,12.7,"8 km WSW of Hermosa Beach, CA","ci41581904","ml"],[1795907265380,1.6,33.835,-118.4795,14.2,"8 km WSW of Hermosa Beach, CA","ci41581920","ml"],[1795907758190,2.6,33.8447,-118.4735,13.0,"7 km WSW of Hermosa Beach, CA","ci41581936","ml"],[1795908582720,2.51,33.8442,-118.4707,11.4,"7 km WSW of Hermosa Beach, CA","ci41581944","ml"],[1795909346410,3.5,33.8607,-118.466,12.1,"6 km WSW of Manhattan Beach, CA","ci41581976","mw"],[1795909792750,1.92,33.8612,-118.5002,10.8,"9 km WSW of Manhattan Beach, CA","ci41581984","ml"],[1795910493950,2.11,33.8575,-118.4872,12.2,"8 km WSW of Manhattan Beach, CA","ci41582008","ml"],[1795912292340,2.96,33.8547,-118.4507,12.2,"5 km W of Hermosa Beach, CA","ci41582024","ml"],[1795913435440,2.31,33.8575,-118.4757,11.2,"7 km WSW of Manhattan Beach, CA","ci41582032","ml"],[1795914144140,1.73,33.8522,-118.4628,11.8,"6 km W of Hermosa Beach, CA","ci41582048","ml"],[1795914640590,1.53,33.8545,-118.4705,11.7,"6 km WSW of Manhattan Beach, CA","ci41582056","ml"],[1795915217300,1.8,33.8557,-118.4748,12.0,"7 km WSW of Manhattan Beach, CA","ci41582064","ml"],[1795916042450,1.76,33.8517,-118.4933,12.8,"8 km WSW of Manhattan Beach, CA","ci41582072","ml"],[1795917852310,1.59,33.8423,-118.4643,12.2,"6 km WSW of Hermosa Beach, CA","ci41582088","ml"],[1795920291190,1.47,33.855,-118.463,10.8,"6 km SW of Manhattan Beach, CA","ci41582112","ml"],[1795925253590,1.63,33.8408,-118.4657,13.5,"7 km WSW of Hermosa Beach, CA","ci41582160","ml"],[1795925339870,3.95,33.8502,-118.4552,12.3,"5 km WSW of Hermosa Beach, CA","ci41582168","mw"],[1795926144470,2.09,33.8457,-118.4662,11.4,"6 km WSW of Hermosa Beach, CA","ci41582176","ml"],[1795926166470,2.49,33.846,-118.471,13.5,"7 km WSW of Hermosa Beach, CA","ci41582184","ml"],[1795926447860,2.11,33.839,-118.4818,13.2,"8 km WSW of Hermosa Beach, CA","ci41582200","ml"],[1795928186190,1.43,33.8437,-118.4565,13.9,"6 km WSW of Hermosa Beach, CA","ci41582208","ml"],[1795928398540,1.81,33.8497,-118.461,11.2,"6 km WSW of Hermosa Beach, CA","ci41582232","ml"],[1795928840790,3.33,33.8518,-118.4593,12.5,"6 km WSW of Hermosa Beach, CA","ci41582240","ml"],[1795930369920,1.96,33.8512,-118.4673,12.9,"6 km W of Hermosa Beach, CA","ci41582256","ml"],[1795930696380,1.62,33.8503,-118.4703,12.1,"7 km WSW of Hermosa Beach, CA","ci41582280","ml"],[1795930932880,1.57,33.8615,-118.4598,12.5,"5 km WSW of Manhattan Beach, CA","ci41582288","ml"],[1795931630000,2.19,33.8588,-118.5053,10.9,"9 km WSW of Manhattan Beach, CA","ci41582312","ml"],[1795932855550,1.71,33.8545,-118.4905,12.5,"8 km WSW of Manhattan Beach, CA","ci41582320","ml"],[1795933008860,1.63,33.8512,-118.464,13.2,"6 km WSW of Hermosa Beach, CA","ci41582328","ml"],[1795936616450,2.07,33.855,-118.4508,12.8,"5 km W of Hermosa Beach, CA","ci41582352","ml"],[1795936867380,2.19,33.8515,-118.4663,12.5,"6 km W of Hermosa Beach, CA","ci41582368","ml"],[1795938655540,1.94,33.8563,-118.5005,12.3,"9 km WSW of Manhattan Beach, CA","ci41582392","ml"],[1795941759450,2.99,33.8583,-118.4548,12.5,"5 km SW of Manhattan Beach, CA","ci41582416","ml"],[1795945190560,1.49,33.8443,-118.457,14.4,"6 km WSW of Hermosa Beach, CA","ci41582464","ml"],[1795945202900,1.76,33.8458,-118.4932,14.3,"9 km WSW of Manhattan Beach, CA","ci41582472","ml"],[1795946036640,2.45,33.8537,-118.4687,12.4,"6 km WSW of Manhattan Beach, CA","ci41582480","ml"],[1795947159330,1.27,33.8548,-118.456,13.0,"5 km W of Hermosa Beach, CA","ci41582488","ml"],[1795950821590,1.92,33.8483,-118.4657,12.8,"6 km WSW of Hermosa Beach, CA","ci41582536","ml"],[1795950904740,1.78,33.8508,-118.4625,11.1,"6 km WSW of Hermosa Beach, CA","ci41582544","ml"],[1795951110180,2.25,33.8548,-118.4642,10.8,"6 km SW of Manhattan Beach, CA","ci41582552","ml"],[1795951980330,1.38,33.8495,-118.4642,11.9,"6 km WSW of Hermosa Beach, CA","ci41582568","ml"],[1795955361400,1.89,33.8627,-118.4783,13.0,"7 km WSW of Manhattan Beach, CA","ci41582608","ml"],[1795956329740,1.34,33.8542,-118.4668,10.8,"6 km WSW of Manhattan Beach, CA","ci41582648","ml"],[1795957503950,1.96,33.8522,-118.4607,10.6,"6 km W of Hermosa Beach, CA","ci41582664","ml"],[1795966464870,1.69,33.8665,-118.4908,10.7,"8 km WSW of Manhattan Beach, CA","ci41582792","ml"],[1795970594770,1.55,33.8493,-118.4563,13.2,"5 km WSW of Hermosa Beach, CA","ci41582808","ml"],[1795972788150,2.97,33.848,-118.4612,11.7,"6 km WSW of Hermosa Beach, CA","ci41582824","ml"],[1795976606820,1.51,33.8477,-118.4632,12.8,"6 km WSW of Hermosa Beach, CA","ci41582856","ml"],[1795977106700,1.47,33.8765,-118.4695,10.8,"5 km W of Manhattan Beach, CA","ci41582864","ml"],[1795986690150,1.64,33.8533,-118.4775,13.4,"7 km WSW of Manhattan Beach, CA","ci41582904","ml"],[1795987296090,1.59,33.8557,-118.4633,14.5,"6 km WSW of Manhattan Beach, CA","ci41582912","ml"],[1795989372470,1.44,33.875,-118.4898,12.7,"7 km W of Manhattan Beach, CA","ci41582920","ml"],[1795990747990,1.49,33.8617,-118.4903,11,"8 km WSW of Manhattan Beach, CA","ci41582936","ml"],[1795992419110,1.45,33.8577,-118.489,10.4,"8 km WSW of Manhattan Beach, CA","ci41582952","ml"],[1795993378250,1.87,33.8507,-118.4832,12.6,"8 km WSW of Manhattan Beach, CA","ci41582960","ml"],[1795999073210,2.42,33.8593,-118.4783,10.8,"7 km WSW of Manhattan Beach, CA","ci41583024","ml"],[1795999652470,3.55,33.8452,-118.4807,10.4,"8 km WSW of Hermosa Beach, CA","ci41583048","mw"],[1796000062820,1.73,33.8497,-118.4892,12.6,"8 km WSW of Manhattan Beach, CA","ci41583064","ml"],[1796003949510,1.76,33.8447,-118.4935,11.4,"9 km WSW of Manhattan Beach, CA","ci41583088","ml"],[1796005907080,1.79,33.8517,-118.4682,11.5,"6 km SW of Manhattan Beach, CA","ci41583096","ml"],[1796014017370,1.87,33.8517,-118.4842,13.4,"8 km WSW of Manhattan Beach, CA","ci41583144","ml"]];
+const T0 = 1795887029730, A = -1.86, B = 1.0, P = 0.83, C = 0.0033, MM = 5.01;
+const R = Math.PI / 180;
+const EV = RAW.map(r => ({t: r[0], h: (r[0] - T0) / 3.6e6, m: r[1], lat: r[2], lon: r[3], z: r[4], place: r[5], id: r[6]}));
+const MAIN = EV.find(e => e.id === 'ci41581136');
+const km = (a, b) => 6371 * Math.acos(Math.min(1, Math.sin(a.lat * R) * Math.sin(b.lat * R) + Math.cos(a.lat * R) * Math.cos(b.lat * R) * Math.cos((a.lon - b.lon) * R)));
+const POST = EV.filter(e => e.h > 0);
+const PRE = EV.filter(e => e.h < 0 && km(e, MAIN) <= 10);
+const HMAX = Math.max(...POST.map(e => e.h));
+const S = {minM: 1, upto: HMAX, log: false, pre: false};
+const $ = id => document.getElementById(id);
+const tf = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', minute: '2-digit'});
+const dur = h => { const a = Math.abs(h); if (a < 1) return Math.max(1, Math.round(a * 60)) + ' min'; if (a < 48) { const H = Math.floor(a), M = Math.round((a - H) * 60); return H + ' h' + (M ? ' ' + M + ' min' : ''); } return (a / 24).toFixed(1) + ' days'; };
+const rad = m => 2 + Math.max(0, m - 1) ** 1.6;
+const model = (h, m) => 10 ** (A + B * (MM - m)) * (((h / 24 + C) ** (1 - P)) - C ** (1 - P)) / (1 - P);
+const vis = () => POST.filter(e => e.m >= S.minM && e.h <= S.upto);
+const preVis = () => S.pre ? PRE.filter(e => e.m >= S.minM) : [];
+
+function tip(box, x, y, lines) {
+  const t = box.querySelector('.tip');
+  if (!lines) { t.style.display = 'none'; return; }
+  t.replaceChildren(...lines.map((l, i) => { const d = document.createElement('div'); d.textContent = l; if (!i) d.className = 't1'; return d; }));
+  t.style.display = 'block';
+  const W = box.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+  t.style.left = Math.min(Math.max(4, x + 14), W - tw - 4) + 'px';
+  t.style.top = Math.max(4, y - th - 12) + 'px';
+}
+function evLines(e) {
+  const rel = e.h === 0 ? 'Main quake' : (e.h > 0 ? dur(e.h) + ' after the main quake' : dur(e.h) + ' before the main quake');
+  return ['M' + e.m.toFixed(1) + ' · ' + tf.format(new Date(e.t)), rel, e.place, 'Depth ' + e.z.toFixed(1) + ' km'];
+}
+function hover(svg, box, getPts) {
+  svg.addEventListener('pointermove', ev => {
+    const r = svg.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+    let best = null, bd = 24 * 24;
+    for (const p of getPts()) { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p; } }
+    tip(box, best ? best.x : x, best ? best.y : y, best ? evLines(best.e) : null);
+  });
+  svg.addEventListener('pointerleave', () => tip(box, 0, 0, null));
+}
+
+/* timeline */
+const tl = $('tl'), tlbox = $('tlbox'); let tlPts = [];
+function drawTL() {
+  const W = tl.clientWidth, H = tl.clientHeight, narrow = W < 520;
+  if (!W) return;
+  const L = 44, Rm = 16, T = 22, Bm = 34;
+  const showPre = S.pre && !S.log;
+  const lo = S.log ? Math.log10(0.012) : (showPre ? Math.min(...PRE.map(e => e.h)) - 4 : -0.8);
+  const hi = S.log ? Math.log10(40) : HMAX + 1;
+  const X = h => L + (( S.log ? Math.log10(Math.max(h, 0.03)) : h) - lo) / (hi - lo) * (W - L - Rm);
+  const Y = m => T + (5.4 - m) / (5.4 - 1) * (H - T - Bm);
+  let s = '';
+  for (let m = 1; m <= 5; m++) s += `<line class="gl" x1="${L}" x2="${W - Rm}" y1="${Y(m)}" y2="${Y(m)}"/><text x="${L - 8}" y="${Y(m) + 4}" text-anchor="end">M${m}</text>`;
+  let ticks;
+  if (S.log) ticks = [[1 / 60, '1 min'], [10 / 60, '10 min'], [1, '1 h'], [6, '6 h'], [24, '1 day']].filter((t, i) => !narrow || i % 2 === 0);
+  else { const st = showPre ? 24 : (narrow ? 12 : 6); ticks = []; for (let h = Math.ceil(lo / st) * st; h <= hi; h += st) ticks.push([h, h === 0 ? 'Main quake' : (showPre ? (h > 0 ? '+' : '−') + Math.abs(h / 24) + ' d' : '+' + h + ' h')]); }
+  for (const [h, l] of ticks) s += `<line class="ax" x1="${X(h)}" x2="${X(h)}" y1="${H - Bm}" y2="${H - Bm + 5}"/><text x="${X(h)}" y="${H - Bm + 20}" text-anchor="middle">${l}</text>`;
+  s += `<line class="ax" x1="${L}" x2="${W - Rm}" y1="${H - Bm}" y2="${H - Bm}"/>`;
+  if (!S.log && S.upto < HMAX) s += `<line class="ax" x1="${X(S.upto)}" x2="${X(S.upto)}" y1="${T}" y2="${H - Bm}" stroke-dasharray="3 3"/>`;
+  tlPts = [];
+  const add = (e, cls, xh) => { const x = X(xh ?? e.h), y = Y(e.m); tlPts.push({x, y, e}); s += `<circle class="${cls}" cx="${x}" cy="${y}" r="${rad(e.m)}"/>`; };
+  if (showPre) preVis().forEach(e => add(e, 'fore'));
+  vis().slice().sort((a, b) => a.m - b.m).forEach(e => add(e, 'dot'));
+  add(MAIN, 'main', S.log ? 0.03 : 0);
+  const mx = X(S.log ? 0.03 : 0);
+  s += `<text class="lab" x="${mx + 14}" y="${Y(MAIN.m) + 4}">M5.0 main quake${S.log ? ' (pinned at left)' : ''}</text>`;
+  const big = POST.reduce((a, b) => b.m > a.m ? b : a);
+  if (big.m >= S.minM && big.h <= S.upto) { const bx = X(big.h), by = Y(big.m), r = rad(big.m); s += `<circle class="hi" cx="${bx}" cy="${by}" r="${r + 3}"/><text class="lab" x="${bx + r + 8}" y="${by + 4}">M4.5${narrow ? '' : ', 2 h 11 min later'}</text>`; }
+  tl.innerHTML = s;
+}
+hover(tl, tlbox, () => tlPts);
+
+/* map */
+const mp = $('mapsvg'), mapbox = $('mapbox'); let mpPts = [];
+const COAST = [[33.96, -118.452], [33.93, -118.433], [33.915, -118.427], [33.9, -118.421], [33.884, -118.412], [33.861, -118.402], [33.84, -118.394], [33.82, -118.391], [33.805, -118.395], [33.79, -118.41], [33.775, -118.425]];
+const TOWNS = [['El Segundo', 33.919, -118.416], ['Manhattan Beach', 33.885, -118.409], ['Hermosa Beach', 33.862, -118.399], ['Redondo Beach', 33.849, -118.388]];
+function drawMap() {
+  const W = mp.clientWidth, H = mp.clientHeight, kx = Math.cos(33.86 * R);
+  if (!W) return;
+  const la0 = 33.8, la1 = 33.93, lo0 = W < 520 ? -118.54 : -118.56, lo1 = W < 520 ? -118.3 : -118.37;
+  const sc = Math.min(W / ((lo1 - lo0) * kx), H / (la1 - la0));
+  const ox = (W - (lo1 - lo0) * kx * sc) / 2, oy = (H - (la1 - la0) * sc) / 2;
+  const X = lo => ox + (lo - lo0) * kx * sc, Y = la => oy + (la1 - la) * sc;
+  let s = `<rect class="seafill" x="0" y="0" width="${W}" height="${H}"/>`;
+  s += `<polygon class="land" points="${COAST.map(p => X(p[1]) + ',' + Y(p[0])).join(' ')} ${X(-118.2)},${Y(33.775)} ${X(-118.2)},${Y(33.96)}"/>`;
+  for (const [n, la, lo] of TOWNS) s += `<circle cx="${X(lo)}" cy="${Y(la)}" r="3" fill="var(--mute)"/><text x="${X(lo) + 7}" y="${Y(la) + 4}">${W < 420 ? n.replace(' Beach', '') : n}</text>`;
+  s += `<text x="${X(-118.53)}" y="${Y(33.915)}" style="font-style:italic">Santa Monica Bay</text>`;
+  mpPts = [];
+  const add = (e, cls) => { const x = X(e.lon), y = Y(e.lat); mpPts.push({x, y, e}); s += `<circle class="${cls}" cx="${x}" cy="${y}" r="${rad(e.m) * 0.8}"/>`; };
+  preVis().filter(e => e.lat > la0 && e.lat < la1 && e.lon > lo0 && e.lon < lo1).forEach(e => add(e, 'fore'));
+  vis().slice().sort((a, b) => a.m - b.m).forEach(e => add(e, 'dot'));
+  add(MAIN, 'main');
+  const k5 = 5 / 111.32 * sc, bx = 14, by = H - 18;
+  s += `<line x1="${bx}" x2="${bx + k5}" y1="${by}" y2="${by}" stroke="var(--ink)" stroke-width="2"/><text x="${bx}" y="${by - 7}">5 km</text>`;
+  mp.innerHTML = s;
+}
+hover(mp, mapbox, () => mpPts);
+
+/* cumulative count vs the USGS model */
+const cu = $('cum'), cumbox = $('cumbox');
+function drawCum() {
+  const W = cu.clientWidth, H = cu.clientHeight, m2 = Math.max(2, S.minM);
+  if (!W) return;
+  $('m2').textContent = 'M' + m2.toFixed(1);
+  const L = 40, Rm = W < 520 ? 70 : 96, T = 16, Bm = 34;
+  const obs = POST.filter(e => e.m >= m2).map(e => e.h).sort((a, b) => a - b);
+  const top = Math.max(obs.length, model(HMAX, m2), 4) * 1.12;
+  const X = h => L + h / HMAX * (W - L - Rm), Y = n => T + (1 - n / top) * (H - T - Bm);
+  let s = '';
+  const step = top > 40 ? 20 : top > 16 ? 5 : top > 8 ? 2 : 1;
+  for (let n = 0; n <= top; n += step) s += `<line class="gl" x1="${L}" x2="${W - Rm}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`;
+  for (let h = 0; h <= HMAX; h += (W < 520 ? 12 : 6)) s += `<text x="${X(h)}" y="${H - Bm + 20}" text-anchor="middle">${h ? '+' + h + ' h' : '0'}</text>`;
+  s += `<line class="ax" x1="${L}" x2="${W - Rm}" y1="${H - Bm}" y2="${H - Bm}"/>`;
+  let d = `M${X(0.001)},${Y(0)}`;
+  for (let i = 0; i <= 160; i++) { const h = HMAX * (i / 160) ** 2; d += ` L${X(h)},${Y(model(h, m2))}`; }
+  s += `<path class="mod" d="${d}"/>`;
+  const shown = obs.filter(h => h <= S.upto);
+  let o = `M${X(0)},${Y(0)}`; shown.forEach((h, i) => { o += ` H${X(h)} V${Y(i + 1)}`; }); o += ` H${X(S.upto)}`;
+  s += `<path class="obs" d="${o}"/>`;
+  const mEnd = model(HMAX, m2);
+  let yo = Y(shown.length), ym = Y(mEnd);
+  if (Math.abs(yo - ym) < 30) { if (yo <= ym) { yo -= 15; ym += 15; } else { yo += 15; ym -= 15; } }
+  s += `<text class="lab" x="${X(S.upto) + 6}" y="${yo + 4}" style="fill:var(--blue)">${shown.length} seen</text>`;
+  s += `<text class="lab" x="${X(HMAX) + 6}" y="${ym + 4}" style="fill:var(--red)">${Math.round(mEnd)} predicted</text>`;
+  s += `<line id="cx" class="ax" y1="${T}" y2="${H - Bm}" x1="-9" x2="-9"/>`;
+  cu.innerHTML = s;
+  cu.onpointermove = ev => {
+    const r = cu.getBoundingClientRect(), x = ev.clientX - r.left;
+    const h = Math.min(S.upto, Math.max(0, (x - L) / (W - L - Rm) * HMAX));
+    const line = cu.querySelector('#cx'); line.setAttribute('x1', X(h)); line.setAttribute('x2', X(h));
+    tip(cumbox, X(h), ev.clientY - r.top, ['+' + dur(h) + ' · ' + tf.format(new Date(T0 + h * 3.6e6)), 'Seen: ' + obs.filter(t => t <= h).length + ' of M' + m2.toFixed(1) + '+', 'Predicted: ' + model(h, m2).toFixed(1)]);
+  };
+  cu.onpointerleave = () => { tip(cumbox, 0, 0, null); const line = cu.querySelector('#cx'); line.setAttribute('x1', -9); line.setAttribute('x2', -9); };
+}
+
+/* Washington bars */
+const pct = v => v >= 99.5 ? '>99%' : v >= 10 ? Math.round(v) + '%' : v.toFixed(1) + '%';
+const bars = (rows, w) => rows.map(([l, v, txt]) => `<div class="fcrow"><span>${l}</span><div class="bar"><i style="width:${Math.max(0.8, v / w * 100)}%"></i></div><b>${txt ?? pct(v)}</b></div>`).join('');
+$('prob').innerHTML = bars([['M6.5+ deep quake, Puget Sound', 85], ['M6.5+ shallow quake, Puget Sound', 17], ['~M9 full Cascadia rupture', 12.5, '10 to 15%']], 100);
+$('warn').innerHTML = bars([['Manhattan Beach, 6 km', 0, '0 s'], ['Hawthorne, 12 km', 0.2, '0.2 s'], ['Inglewood, 15 km', 0.9, '0.9 s'], ['Los Angeles, 30 km', 4.4, '4.4 s']], 5);
+
+/* controls */
+function status() {
+  const n = vis().length, tot = POST.filter(e => e.m >= S.minM).length;
+  $('minmo').textContent = 'M' + S.minM.toFixed(1) + '+';
+  $('uptoo').textContent = S.upto >= HMAX - 0.01 ? 'now' : '+' + dur(S.upto);
+  $('status').textContent = n + ' of ' + tot + ' aftershocks of M' + S.minM.toFixed(1) + '+ shown, through ' + tf.format(new Date(T0 + S.upto * 3.6e6)) + (S.pre && !S.log ? '. Grey: ' + preVis().length + ' earlier quakes within 10 km.' : '.');
+}
+function all() { status(); drawTL(); drawMap(); drawCum(); }
+const up = $('upto'); up.max = HMAX; up.value = HMAX;
+$('minm').addEventListener('input', e => { S.minM = +e.target.value; all(); });
+up.addEventListener('input', e => { S.upto = Math.min(HMAX, +e.target.value); stop(); all(); });
+$('pre').addEventListener('change', e => { S.pre = e.target.checked; all(); });
+const setLog = v => { S.log = v; $('lin').setAttribute('aria-pressed', !v); $('log').setAttribute('aria-pressed', v); $('pre').disabled = v; all(); };
+$('lin').addEventListener('click', () => setLog(false));
+$('log').addEventListener('click', () => setLog(true));
+let raf = 0;
+function stop() { cancelAnimationFrame(raf); raf = 0; $('play').textContent = 'Replay'; }
+$('play').addEventListener('click', () => {
+  if (raf) { stop(); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { S.upto = HMAX; up.value = HMAX; all(); return; }
+  const t0 = performance.now(), dur9 = 9000; $('play').textContent = 'Pause';
+  const tick = now => { const p = Math.min(1, (now - t0) / dur9); S.upto = HMAX * p ** 2; up.value = S.upto; all(); if (p < 1) raf = requestAnimationFrame(tick); else stop(); };
+  raf = requestAnimationFrame(tick);
+});
+const ro = new ResizeObserver(all);
+[tl, mp, cu].forEach(el => ro.observe(el));
+all();
+
+/* in embed mode, tell the blog post how tall this section is */
+if (document.documentElement.classList.contains('embed') && window.parent !== window) {
+  const send = () => window.parent.postMessage({type: 'na-embed-height', h: Math.ceil(document.documentElement.getBoundingClientRect().height)}, '*');
+  new ResizeObserver(send).observe(document.body);
+  addEventListener('load', send);
+  send();
+}
+}
+</script>
+</body>
+</html>

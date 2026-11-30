@@ -209,6 +209,12 @@ window.PROJECTS = [
 
 window.THOUGHTS = [
   {
+    slug: "la-aftershocks",
+    title: "LA shook on Saturday and it did not stop. What does that mean for Washington?",
+    date: "2026-11-29",
+    summary: "I pulled every aftershock from USGS out of pure curiosity. Here's what the data says, and what actually matters up here.",
+  },
+  {
     slug: "hold-still",
     title: "Before you blame the model, make the input hold still",
     date: "2026-11-17",
