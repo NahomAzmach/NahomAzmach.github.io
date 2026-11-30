@@ -212,6 +212,9 @@ window.THOUGHTS = [
     slug: "la-aftershocks",
     title: "LA shook on Saturday and it did not stop. What does that mean for Washington?",
     date: "2026-11-29",
+    badge: "Interactive",
+    visual: "quake",
+    visualLabel: "USGS data · M5.0 off Manhattan Beach",
     summary: "I pulled every aftershock from USGS out of pure curiosity. Here's what the data says, and what actually matters up here.",
   },
   {
