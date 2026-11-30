@@ -238,41 +238,28 @@ window.ABOUT = {
     "Most of what I build starts with a small annoyance. Checking traffic cameras every morning. Job boards that don't talk to each other. A church website that's hard to navigate. A dataset that's amazing but impossible to look at. I like taking those all the way from \"this is annoying\" to something that runs on its own, and then writing down honestly what worked and what didn't.",
     "This site is where all of that lives: the projects, the process behind them, and whatever I'm thinking about along the way.",
   ],
-  experience: [
-    {
-      when: "2025 – now",
-      what: "Associate Project Manager · GE Vernova",
-      detail: "Electrification Software, Software Services · Bellevue, WA. I support the delivery of grid and market software projects for electric utilities, working as the link between project execution and the engineering teams. Day to day that means status reporting and project dashboards, documentation and meeting deliverables, Agile ceremonies tracked in Jira and Confluence, and following the software lifecycle from planning through production deployment and post-deployment fixes. I also build Python and PowerShell tools that automate PM workflows through APIs most PMs never touch.",
-    },
-    {
-      when: "2022 – now",
-      what: "Freelance Software Developer",
-      detail: "Full-stack websites and tools for small businesses and community organizations, from requirements to deployment. Includes AFH Web Studio, a web studio for Adult Family Homes, and rebuilds for a church community and an interpreting agency.",
-    },
-    {
-      when: "2023 – 2025",
-      what: "Research Assistant · Computational Biology Lab, WWU",
-      detail: "Used ROSETTA to analyze protein structures and how insertions and deletions affect HIV-1, the Bacillus subtilis major cold shock protein, and Cambrin protein.",
-    },
-    {
-      when: "2022 – 2025",
-      what: "IT Systems Administrator · Midland Medical Clinic",
-      detail: "Ran IT for a working medical practice: Windows Server, networking and DNS/DHCP troubleshooting, backups, security, user accounts, and vendor coordination for equipment repairs and installs.",
-    },
-    {
-      when: "2021 – 2023",
-      what: "Excursion Trip Leader · WWU Outdoor Center",
-      detail: "Led groups of 8+ students on week-long wilderness trips, handling planning, logistics, risk assessment and in-the-moment decisions.",
-    },
-  ],
-  education: [
-    { when: "In progress", what: "M.S. AI / Machine Learning", detail: "University of Washington, Paul G. Allen School. Halfway through, with the Modern AI Methods certificate complete." },
-    { when: "2024", what: "B.S. Computer Science", detail: "Western Washington University. Minors in Biology and Chemistry." },
-  ],
-  outside: [
-    "Mentee in the Global Mentorship Initiative: nominated by WWU and matched with a senior software engineer at Microsoft.",
-    "Captain of my high school's Special Olympics Unified basketball team: two district golds, two second-place finishes at state.",
-    "Named a student of the year at Kamiak High School.",
-    "Organized school supply drives for students in Ethiopia.",
-  ],
+};
+
+/* Text inside the Experience tiles on the About page. Each key matches a tile (data-open="...").
+   "learned" is the "What it taught me" line. Edit freely. */
+window.ABOUT_DETAILS = {
+  gev: { when: '2025 to now', title: 'Associate Project Manager', org: 'GE Vernova · Electrification Software, Software Services · Bellevue, WA',
+    body: 'I help deliver grid and market software to electric utilities, and I sit right between the people running the project and the engineers building and deploying it.',
+    list: ['Status reporting, project dashboards and meeting deliverables', 'Agile ceremonies tracked in Jira and Confluence', 'Following the software lifecycle from planning to production and post-deployment fixes', 'Building Python and PowerShell tools that automate PM workflows through APIs most PMs never touch'],
+    learned: 'The best tool is the one that removes a step from someone else\'s day.' },
+  free: { when: '2022 to now', title: 'Freelance Software Developer', org: 'Small businesses and community organizations',
+    body: 'Full-stack websites and tools, from the first conversation to deployment. Mostly for people who are great at what they do and have no time for a website.',
+    list: ['AFH Web Studio, a done-for-you web studio for Adult Family Homes', 'A bilingual rebuild for the DSKM church community in Edmonds', 'A content-first rebuild for Andromeda Interpreting', 'Homegrown AFH, a client site for a care home'],
+    learned: 'Ask people to choose, not to describe. Most clients know what they like when they see it.' },
+  res: { when: '2023 to 2025', title: 'Research Assistant', org: 'Computational Biology Lab, Western Washington University',
+    body: 'I used ROSETTA to analyze protein structures and how insertions and deletions change them.',
+    list: ['HIV-1', 'Bacillus subtilis major cold shock protein', 'Cambrin protein'],
+    learned: 'Be suspicious of a clean result until you know exactly what made it clean.' },
+  it: { when: '2022 to 2025', title: 'IT Systems Administrator', org: 'Midland Medical Clinic',
+    body: 'I ran IT for a working medical practice, where downtime means patients waiting.',
+    list: ['Windows Server, networking and DNS/DHCP troubleshooting', 'Backups, security and user accounts', 'Coordinating vendors for equipment repairs and installs'],
+    learned: 'Production is where the people are. Plan for the day something breaks.' },
+  edu: { when: 'School', title: 'M.S. AI/ML and B.S. CS', org: 'University of Washington · Western Washington University',
+    body: 'M.S. in AI and Machine Learning at UW\'s Paul G. Allen School, halfway through with the Modern AI Methods certificate done. Before that, a B.S. in Computer Science at WWU with minors in Biology and Chemistry.',
+    list: [], learned: 'I switched into CS two years into college. Starting behind taught me how to learn fast.' }
 };

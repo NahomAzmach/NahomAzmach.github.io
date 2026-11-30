@@ -456,6 +456,149 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
 .loading { padding: 120px 0; color: var(--muted); }
 .reveal { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms); }
 
+/* ---------- about page: experience tiles, trip log, soccer ---------- */
+.ab { --forest: #1F5D46; }
+/* ---------- chapter tiles ---------- */
+.chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(210px, auto); gap: 14px; }
+.tile {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-align: left; width: 100%;
+  padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; cursor: pointer; overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+}
+.tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.tile .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tile h3 { font-size: 22px; line-height: 1.15; }
+.tile .org { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.tile .hook { font-family: var(--font-body); font-size: 18px; line-height: 1.4; margin: 0; }
+.tile .open { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--accent); }
+.tile .open svg { width: 16px; height: 16px; transition: transform .3s; }
+.tile:hover .open svg { transform: translateX(3px); }
+.pill.now { color: var(--live); border-color: color-mix(in srgb, var(--live) 40%, var(--line)); }
+.pill.now::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--live); animation: nowblink 2s infinite; }
+@keyframes nowblink { 50% { opacity: .35; } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+
+/* GE Vernova tile: a little grid-line motif */
+.t-gev { grid-column: span 3; background:
+  linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface) 60%); }
+.t-gev .gev-flow { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.t-gev .gev-flow b { color: var(--ink); font-weight: 500; background: var(--surface); border: 1px solid var(--line); padding: 5px 10px; border-radius: 10px; }
+.t-gev .gev-flow i { flex: 1; min-width: 18px; height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 11px); background-size: 22px 2px; animation: ab-flow 1.2s linear infinite; }
+@keyframes ab-flow { to { background-position: 22px 0; } }
+
+/* Outdoor tile: photo stack */
+.t-oc { grid-column: span 3; grid-row: span 2; color: #fff; border: 0; padding: 0; background: #0f1a14; min-height: 460px; }
+.t-oc .ph { position: absolute; inset: 0; }
+.t-oc .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: ab-fade 18s infinite; transform: scale(1.06); }
+.t-oc .ph img:nth-child(1) { animation-delay: 0s; } .t-oc .ph img:nth-child(2) { animation-delay: 6s; } .t-oc .ph img:nth-child(3) { animation-delay: 12s; }
+.t-oc .ph img:first-child { opacity: 1; }
+@keyframes ab-fade { 0% { opacity: 0; transform: scale(1.06); } 6% { opacity: 1; } 33% { opacity: 1; } 40% { opacity: 0; transform: scale(1); } 100% { opacity: 0; } }
+.t-oc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.78)); }
+.t-oc .in { position: relative; z-index: 1; margin-top: auto; padding: 24px; display: grid; gap: 12px; }
+.t-oc h3 { font-size: clamp(26px, 3vw, 36px); }
+.t-oc .org { color: rgba(255,255,255,.8); }
+.t-oc .hook { color: rgba(255,255,255,.92); }
+.t-oc .chips span { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; backdrop-filter: blur(6px); }
+.t-oc .open { color: #fff; }
+.t-oc .pill { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.3); color: #fff; }
+.t-oc .top { position: relative; z-index: 1; padding: 22px 22px 0; }
+
+.t-free { grid-column: span 3; }
+.t-res  { grid-column: span 2; }
+.t-it   { grid-column: span 2; }
+.t-sch  { grid-column: span 2; }
+/* research tile: a drawn helix */
+.helix { height: 46px; width: 100%; }
+.helix path { fill: none; stroke-width: 2; }
+.helix .a { stroke: var(--accent); } .helix .b { stroke: var(--live); opacity: .8; }
+/* IT tile: uptime bars */
+.uptime { display: flex; gap: 3px; align-items: end; height: 34px; }
+.uptime i { flex: 1; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--forest) 75%, transparent); }
+.uptime i.dip { height: 55%; background: color-mix(in srgb, var(--live) 70%, transparent); }
+
+/* ---------- detail sheet ---------- */
+.sheet-back { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.sheet-back.on { opacity: 1; pointer-events: auto; }
+.sheet { position: fixed; z-index: 51; left: 50%; top: 50%; width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; transform: translate(-50%, -46%) scale(.97); opacity: 0; pointer-events: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 30px; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .25s; }
+.sheet.on { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+.sheet h3 { font-size: 28px; line-height: 1.1; margin: 10px 0 4px; }
+.sheet .org { color: var(--muted); }
+.sheet p { font-family: var(--font-body); font-size: 19px; line-height: 1.6; margin: 16px 0 0; }
+.sheet ul { margin: 14px 0 0; padding-left: 1.2em; font-family: var(--font-body); font-size: 18px; line-height: 1.55; }
+.sheet li::marker { color: var(--accent); }
+.sheet .learned { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: var(--bg); border-left: 3px solid var(--accent); font-size: 17px; }
+.sheet .learned b { display: block; font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
+.ab-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; }
+
+/* ---------- trip log ---------- */
+.trip { margin-top: 18px; border-radius: 26px; background: #0f1a14; color: #EEF3EF; overflow: hidden; }
+.trip-body { padding: clamp(22px, 4vw, 44px); display: grid; gap: 34px; }
+.trip .mono { color: rgba(238,243,239,.6); }
+.tl-facts { margin: 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #9BE3C1; }
+.tl-facts i { font-style: normal; color: rgba(238,243,239,.35); margin: 0 8px; }
+.ran { margin: 0; max-width: 30ch; font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 42px); line-height: 1.2; letter-spacing: -.02em; color: #fff; font-weight: 500; max-width: 28em; }
+.ran button { font: inherit; color: #9BE3C1; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: rgba(155,227,193,.4); transition: text-decoration-color .2s, color .2s; }
+.ran button:hover, .ran button[aria-pressed="true"] { color: #fff; text-decoration-color: #9BE3C1; }
+.tl-lead { display: grid; gap: 6px; border-left: 2px solid #9BE3C1; padding-left: 20px; }
+.tl-lead p { margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 1.45; color: rgba(238,243,239,.75); }
+.tl-lead b { color: #fff; font-family: var(--font-display); font-weight: 600; }
+.gal-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.reset { font: 500 12px var(--font-display); text-transform: none; letter-spacing: 0; color: #9BE3C1; background: none; border: 1px solid rgba(155,227,193,.4); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.gallery { columns: 3 260px; column-gap: 12px; }
+.gallery figure { break-inside: avoid; margin: 0 0 12px; position: relative; border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: opacity .3s, transform .3s; }
+.gallery figure.hide { display: none; }
+.gallery img { width: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 12px; background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; font-size: 14px; line-height: 1.35; }
+.ab-lb { position: fixed; inset: 0; z-index: 60; background: rgba(8,12,10,.9); display: grid; place-items: center; padding: 4vw; opacity: 0; pointer-events: none; transition: opacity .25s; cursor: zoom-out; }
+.ab-lb.on { opacity: 1; pointer-events: auto; }
+.ab-lb figure { margin: 0; display: grid; gap: 12px; }
+.ab-lb img { max-height: 82vh; width: auto; border-radius: 14px; }
+.ab-lb figcaption { color: #fff; text-align: center; }
+
+/* trip hero with the video */
+.trip-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(20px, 4vw, 48px); align-items: center; padding: clamp(22px, 4vw, 44px); position: relative; overflow: hidden; }
+.trip-split .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; }
+.trip-split::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,26,20,.96) 35%, rgba(15,26,20,.6)); z-index: 0; }
+.trip-split > *:not(.bgimg) { position: relative; z-index: 1; }
+.trip-split h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1; color: #fff; }
+.trip-split p.mono { font-family: var(--font-mono); font-size: 12px; margin: 0 0 10px; color: rgba(238,243,239,.6); }
+.trip-split p:not(.mono) { font-family: var(--font-body); font-size: 20px; line-height: 1.55; color: rgba(255,255,255,.88); margin: 16px 0 0; }
+.clip { position: relative; justify-self: center; width: min(100%, 340px); }
+.clip video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 22px; border: 1px solid rgba(255,255,255,.2); box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); background: #0f1a14; }
+.clip .cap { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); color: #fff; font-size: 13.5px; line-height: 1.35; }
+.clip .cap b { display: block; font: 500 10.5px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: #9BE3C1; margin-bottom: 3px; }
+.clip button { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.45); color: #fff; cursor: pointer; font-size: 13px; }
+/* soccer */
+.ball-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: end; }
+.ball-head h2 { font-size: clamp(30px, 3.8vw, 48px); line-height: 1.02; margin-top: 6px; }
+.ball-story { margin: 0; font-family: var(--font-body); font-size: 19px; line-height: 1.55; color: var(--muted); max-width: 46ch; }
+.path { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 26px 0 18px; padding: 0; font-size: 14px; color: var(--muted); }
+.path li { display: flex; align-items: center; }
+.path li + li::before { content: ""; width: 36px; height: 1px; margin: 0 12px; background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px); }
+.path li:last-child { color: var(--ink); font-weight: 500; }
+.strip { mask-image: linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); display: flex; gap: 10px; height: clamp(240px, 26vw, 320px); overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; }
+.strip figure { position: relative; margin: 0; height: 100%; flex: 0 0 auto; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--surface); }
+.strip figure.w { aspect-ratio: 4 / 3; }
+.strip figure.v { aspect-ratio: 9 / 16; }
+.strip img, .strip video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.strip figure:hover img { transform: scale(1.04); }
+.strip figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font-size: 12.5px; backdrop-filter: blur(6px); }
+@media (max-width: 900px) {
+  .trip-split { grid-template-columns: minmax(0, 1fr); }
+  .ball-head { grid-template-columns: minmax(0, 1fr); }
+  .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-oc, .t-gev, .t-free { grid-column: span 2; }
+  .t-res, .t-it, .t-sch { grid-column: span 1; }
+}
+@media (max-width: 560px) {
+  .t-res, .t-it, .t-sch { grid-column: span 2; }
+  .t-oc { min-height: 420px; }
+}
+@media (prefers-reduced-motion: reduce) { .t-oc .ph img { animation: none !important; } .t-oc .ph img:first-child { opacity: 1; } }
+
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
   .post-grid { grid-template-columns: minmax(0, 1fr); }
@@ -749,20 +892,130 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
       </div>
       <div class="reveal" style="--i:2"><img src="assets/img/me.webp" alt="Portrait of Nahom Azmach"></div>
     </section>
-    <section class="block wrap">
-      <div class="sec-head"><h2>Experience</h2></div>
-      <div class="timeline">${A.experience.map(e => `<div><span class="mono">${esc(e.when)}</span><div><b>${esc(e.what)}</b><p>${esc(e.detail)}</p></div></div>`).join('')}</div>
-    </section>
-    <section class="block wrap two">
-      <div>
-        <div class="sec-head"><h2>Education</h2></div>
-        <div class="timeline">${A.education.map(e => `<div><span class="mono">${esc(e.when)}</span><div><b>${esc(e.what)}</b><p>${esc(e.detail)}</p></div></div>`).join('')}</div>
+    <section class="block wrap ab">
+      <div class="sec-head"><div><p class="mono">Experience</p><h2>Where I've been putting in the reps</h2><p>Every role taught me something I still use. Tap a chapter to open it.</p></div></div>
+    <div class="chapters">
+      <button class="tile t-oc" type="button" data-open="oc">
+        <div class="ph" aria-hidden="true">
+          <img src="assets/img/oc-meadow.webp" alt="">
+          <img src="assets/img/oc-coast.webp" alt="">
+          <img src="assets/img/oc-snowshoe.webp" alt="">
+        </div>
+        <div class="top"><span class="pill">2021 to 2023</span><span class="pill">Favorite job</span></div>
+        <div class="in">
+          <div><h3>Excursion Trip Leader</h3><div class="org">WWU Outdoor Center</div></div>
+          <p class="hook">Two-week expeditions, weekend trips and skills clinics. I led from the back of the line.</p>
+          <div class="chips"><span>Backpacking</span><span>Sea kayaking</span><span>Backcountry skiing</span><span>Mountain biking</span><span>Teaching</span></div>
+          <span class="open">Open the trip log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </div>
+      </button>
+
+      <button class="tile t-gev" type="button" data-open="gev">
+        <div class="top"><span class="pill now">Now</span><span class="mono">2025 to now</span></div>
+        <div>
+          <h3>Associate Project Manager</h3>
+          <div class="org">GE Vernova · Electrification Software</div>
+        </div>
+        <div class="gev-flow" aria-label="I sit between project managers and engineers"><b>Project managers</b><i></i><b>Me</b><i></i><b>Engineers</b></div>
+        <p class="hook">The link between delivery and engineering on grid software for electric utilities.</p>
+        <span class="open">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <button class="tile t-free" type="button" data-open="free">
+        <div class="top"><span class="pill now">Ongoing</span><span class="mono">2022 to now</span></div>
+        <div><h3>Freelance Software Developer</h3><div class="org">Small businesses and community orgs</div></div>
+        <div class="chips"><span>AFH Web Studio</span><span>DSKM church</span><span>Andromeda Interpreting</span><span>Homegrown AFH</span></div>
+        <span class="open">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <button class="tile t-res" type="button" data-open="res">
+        <span class="mono">2023 to 2025</span>
+        <svg class="helix" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 23 C 25 0, 50 0, 75 23 S 125 46, 150 23 S 200 0, 225 23 S 275 46, 300 23"/><path class="b" d="M0 23 C 25 46, 50 46, 75 23 S 125 0, 150 23 S 200 46, 225 23 S 275 0, 300 23"/></svg>
+        <div><h3>Research Assistant</h3><div class="org">Computational Biology Lab, WWU</div></div>
+        <span class="open">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <button class="tile t-it" type="button" data-open="it">
+        <span class="mono">2022 to 2025</span>
+        <div class="uptime" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="dip"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div><h3>IT Systems Administrator</h3><div class="org">Midland Medical Clinic</div></div>
+        <span class="open">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <button class="tile t-sch" type="button" data-open="edu">
+        <span class="mono">School</span>
+        <div><h3>M.S. AI/ML at UW</h3><div class="org">B.S. CS at WWU, minors in Bio and Chem</div></div>
+        <p class="hook">The reason half my projects end up between code and science.</p>
+        <span class="open">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="triplog" class="wrap ab" style="padding-top:28px">
+    <div class="trip">
+      <div class="trip-split">
+        <img class="bgimg" src="assets/img/oc-coast.webp" alt="">
+        <div>
+          <p class="mono">Trip log · WWU Outdoor Center</p>
+          <h2>I led from the back of the line.</h2>
+          <p>My job was never to be out front. It was to make sure everyone made it, felt capable, and wanted to come back.</p>
+          <p>That video is my actual view: everyone ahead of me, still going.</p>
+        </div>
+        <div class="clip">
+          <video id="clip" src="assets/video/trip-back-of-line.mp4" poster="assets/img/trip-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Backpackers hiking a rocky trail toward a mountain, filmed from the back of the group"></video>
+          <button type="button" id="clipBtn" aria-label="Pause video">❚❚</button>
+          <div class="cap"><b>My view</b>Last in line on a backpacking trip</div>
+        </div>
       </div>
-      <div>
-        <div class="sec-head"><h2>Outside of code</h2></div>
-        <ul class="outside">${A.outside.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+      <div class="trip-body">
+        <p class="tl-facts">Weekend trips to two-week expeditions <i>·</i> groups of 8+ <i>·</i> Wilderness First Aid certified</p>
+
+        <p class="ran">We <button type="button" data-f="backpacking">backpacked</button>, <button type="button" data-f="water">sea kayaked</button> between islands and camped on them, <button type="button" data-f="snow">skied and snowshoed</button> the backcountry, mountain biked, ran week-long orientation trips for first-years, and <button type="button" data-f="teaching">taught the skills clinics</button> that came before all of it.</p>
+
+        <div class="tl-lead">
+          <p><b>Walk at the back.</b> Nobody hikes alone.</p>
+          <p><b>Carry the extra.</b> A stronger group is a better trip.</p>
+          <p><b>Teach, then step back.</b> The goal is they don't need me next time.</p>
+        </div>
+
+        <div>
+          <p class="mono gal-head">Photos from the field <button type="button" data-f="all" class="reset" hidden>Show all</button></p>
+          <div class="gallery" id="gallery">
+            <figure data-t="teaching"><img src="assets/img/oc-teaching.webp" alt="Nahom on a rocky beach holding a field notebook" loading="lazy"><figcaption>Me with the trip notebook, about to teach on the beach</figcaption></figure>
+            <figure data-t="backpacking"><img src="assets/img/oc-overlook.webp" alt="Backpackers stopped at a forest overlook above the water" loading="lazy"><figcaption>Everyone gets a minute to look up</figcaption></figure>
+            <figure data-t="backpacking water"><img src="assets/img/oc-coast.webp" alt="Backpackers leaning into the wind on a coastal beach" loading="lazy"><figcaption>Coastal backpacking, leaning into the wind</figcaption></figure>
+            <figure data-t="snow"><img src="assets/img/oc-snowshoe.webp" alt="Group snowshoeing uphill through fresh snow" loading="lazy"><figcaption>Breaking trail on snowshoes</figcaption></figure>
+            <figure data-t="backpacking"><img src="assets/img/oc-alpine-lake.webp" alt="Group resting on a ridge above an alpine lake" loading="lazy"><figcaption>Lunch above an alpine lake</figcaption></figure>
+            <figure data-t="water"><img src="assets/img/oc-kayak.webp" alt="Group in wetsuits on a beach beside sea kayaks" loading="lazy"><figcaption>Sea kayak day: wetsuits, dry bags, snacks</figcaption></figure>
+            <figure data-t="backpacking"><img src="assets/img/oc-meadow.webp" alt="Backpackers on a trail through a fall meadow below a peak" loading="lazy"><figcaption>Fall colors on the way up</figcaption></figure>
+          </div>
+        </div>
       </div>
-    </section>`;
+    </div>
+  </section>
+  <section class="block wrap ab ball">
+    <div class="ball-head">
+      <div>
+        <p class="mono">Outside of code</p>
+        <h2>Soccer, for as long as I can remember.</h2>
+      </div>
+      <p class="ball-story">It started in Ethiopia, where I grew up until I was 8. I kept playing competitively through middle and high school, then intramurals at WWU, where we won the Viking Cup. Now I play for fun.</p>
+    </div>
+    <ol class="path" aria-label="My soccer timeline">
+      <li>Ethiopia</li><li>Middle and high school</li><li>WWU intramurals</li><li>Now, for fun</li>
+    </ol>
+    <div class="strip">
+      <figure class="v"><video src="assets/video/soccer-champs.mp4" poster="assets/img/soccer-poster.webp" muted loop playsinline preload="none" aria-label="Our team celebrating the intramural title in front of the goal"></video></figure>
+      <figure class="w"><img src="assets/img/soccer-kick.webp" alt="Nahom lining up a shot during a night game" loading="lazy"></figure>
+      <figure><img src="assets/img/soccer-trophy-lying.webp" alt="Nahom lying on the turf after the final with the Viking Cup trophy" loading="lazy"><figcaption>After the final</figcaption></figure>
+      <figure class="w"><img src="assets/img/soccer-team.webp" alt="The team with the WWU Intramural Champions banner" loading="lazy"><figcaption>Viking Cup champions</figcaption></figure>
+      <figure><img src="assets/img/soccer-trophy.webp" alt="Nahom holding the Viking Cup trophy" loading="lazy"></figure>
+    </div>
+  </section>
+    <div class="sheet-back" id="back"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"><button class="ab-x" type="button" id="abx" aria-label="Close">×</button><div id="sh"></div></div>
+    <div class="ab-lb" id="ablb"><figure><img alt=""><figcaption></figcaption></figure></div>
+`;
   }
 
   async function project(p) {
@@ -926,6 +1179,50 @@ footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--line)
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     wireIndex();
     wirePop();
+    wireAbout();
+  }
+  function wireAbout() {
+    const sheet = document.getElementById('sheet');
+    if (!sheet) return;
+    const D = window.ABOUT_DETAILS || {}, back = document.getElementById('back'), sh = document.getElementById('sh');
+    let lastBtn = null;
+    const close = () => { back.classList.remove('on'); sheet.classList.remove('on'); if (lastBtn) lastBtn.focus(); };
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.open === 'oc') { document.getElementById('triplog').scrollIntoView({ behavior: 'smooth' }); return; }
+      const d = D[b.dataset.open]; if (!d) return; lastBtn = b;
+      sh.innerHTML = `<span class="mono">${esc(d.when)}</span><h3 id="sh-title">${esc(d.title)}</h3><div class="org">${esc(d.org)}</div><p>${esc(d.body)}</p>${d.list && d.list.length ? `<ul>${d.list.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${d.learned ? `<div class="learned"><b>What it taught me</b>${esc(d.learned)}</div>` : ''}`;
+      back.classList.add('on'); sheet.classList.add('on'); document.getElementById('abx').focus();
+    }));
+    back.addEventListener('click', close); document.getElementById('abx').addEventListener('click', close);
+    const lb = document.getElementById('ablb');
+    const onKey = (e) => { if (e.key === 'Escape') { close(); lb.classList.remove('on'); } };
+    document.addEventListener('keydown', onKey);
+    addEventListener('hashchange', () => document.removeEventListener('keydown', onKey), { once: true });
+    // photo filters: the underlined activity words
+    const fBtns = document.querySelectorAll('.ab [data-f]'), resetBtn = document.querySelector('.ab .reset');
+    fBtns.forEach(b => b.addEventListener('click', () => {
+      const f = b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.f;
+      fBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f && f !== 'all'));
+      resetBtn.hidden = f === 'all';
+      document.querySelectorAll('#gallery > figure').forEach(el => el.classList.toggle('hide', !(f === 'all' || el.dataset.t.split(' ').includes(f))));
+      if (f !== 'all') document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }));
+    document.getElementById('gallery').addEventListener('click', e => {
+      const fig = e.target.closest('figure'); if (!fig) return;
+      const img = fig.querySelector('img');
+      lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt;
+      lb.querySelector('figcaption').textContent = fig.querySelector('figcaption')?.textContent || '';
+      lb.classList.add('on');
+    });
+    lb.addEventListener('click', () => lb.classList.remove('on'));
+    // videos: trip clip with a pause button, soccer clip plays only while on screen
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clip = document.getElementById('clip'), clipBtn = document.getElementById('clipBtn');
+    const setBtn = (playing) => { clipBtn.textContent = playing ? '❚❚' : '▶'; clipBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video'); };
+    if (reduce) { clip.removeAttribute('autoplay'); clip.pause(); setBtn(false); }
+    clipBtn.addEventListener('click', () => { if (clip.paused) { clip.play().catch(() => {}); setBtn(true); } else { clip.pause(); setBtn(false); } });
+    const sv = document.querySelector('.strip video');
+    if (sv && !reduce) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? sv.play().catch(() => {}) : sv.pause()), { threshold: .4 }).observe(sv);
   }
   function wirePop() {
     const pop = document.getElementById('pop');
