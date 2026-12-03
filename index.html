@@ -416,6 +416,12 @@ section.block { padding-top: clamp(48px, 7vw, 96px); }
 .prose .flow > div::before { content: "0" counter(step); font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
 .prose .flow b { font-weight: 600; font-size: 17px; }
 .prose .flow span { font-size: 14px; color: var(--muted); line-height: 1.35; }
+.prose .depthbars { display: grid; gap: 6px; margin: 1.6em 0; font-family: var(--font-display); }
+.prose .depthbars > div { display: grid; grid-template-columns: 11em minmax(0, 1fr) 3.2em; align-items: center; gap: 12px; font-size: 15px; }
+.prose .depthbars span { color: var(--muted); }
+.prose .depthbars i { display: block; height: 14px; width: var(--w); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--accent) 70%, transparent); }
+.prose .depthbars b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.prose .depthbars .wa span::after { content: " ← Nisqually"; color: var(--accent); font-size: 12px; }
 .prose .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .prose .pair figure { margin: 0; }
 .prose iframe.embed { display: block; width: 100%; height: 480px; border: 0; margin: 1.8em 0; background: transparent; color-scheme: normal; }

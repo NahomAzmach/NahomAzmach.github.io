@@ -209,6 +209,15 @@ window.PROJECTS = [
 
 window.THOUGHTS = [
   {
+    slug: "three-quakes",
+    title: "Three quakes in three days. Only two kept shaking.",
+    date: "2026-12-03",
+    summary: "LA and Alaska kept rumbling, Mexico went quiet. I checked 1,468 big quakes to see why, and what it means for us in Washington.",
+    badge: "Data",
+    visual: "quake",
+    visualLabel: "USGS data · 1,468 quakes since 1990",
+  },
+  {
     slug: "la-aftershocks",
     title: "LA shook on Saturday and it did not stop. What does that mean for Washington?",
     date: "2026-11-29",
